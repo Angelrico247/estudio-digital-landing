@@ -8,7 +8,9 @@ import CreativeHeading from "./CreativeHeading";
 import Reveal from "./Reveal";
 
 // La ficha del proyecto solo se necesita al abrirla: su código y sus imágenes se descargan en ese momento.
-const CreativeProjectModal = dynamic(() => import("./CreativeProjectModal"));
+// `loading` le da su propio límite de espera: sin él, mientras se descarga el modal se muestra el
+// loading.tsx de la ruta en lugar de toda la página y se pierde la posición del scroll.
+const CreativeProjectModal = dynamic(() => import("./CreativeProjectModal"), { loading: () => null });
 
 // Mosaico tipo Seppo. En celular los proyectos van apilados, uno por fila y a todo el ancho;
 // en tablet, de dos en dos; desde lg es el mosaico de cuatro columnas con mosaicos de 1 y 2

@@ -41,7 +41,7 @@ export function useDialogFocus(isOpen: boolean, ref: RefObject<HTMLElement | nul
     document.addEventListener("keydown", onKeyDown);
     return () => {
       document.removeEventListener("keydown", onKeyDown);
-      opener?.focus?.();
+      opener?.focus?.({ preventScroll: true });
     };
   }, [isOpen, ref]);
 }

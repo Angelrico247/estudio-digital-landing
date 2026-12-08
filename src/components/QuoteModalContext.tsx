@@ -4,7 +4,9 @@ import { createContext, useContext, useState, type ReactNode } from "react";
 import dynamic from "next/dynamic";
 
 // El cotizador solo se necesita al abrirlo: su código se descarga en el primer clic, no con la página.
-const QuoteModal = dynamic(() => import("./QuoteModal"));
+// `loading` le da su propio límite de espera: sin él, mientras se descarga el modal se muestra el
+// loading.tsx de la ruta en lugar de toda la página y se pierde la posición del scroll.
+const QuoteModal = dynamic(() => import("./QuoteModal"), { loading: () => null });
 
 export type QuotePreset = {
   /** Qué marca abre el cotizador: define las opciones y los colores. Por defecto, Development. */

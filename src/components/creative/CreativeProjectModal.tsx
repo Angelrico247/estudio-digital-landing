@@ -215,7 +215,8 @@ export default function CreativeProjectModal({
       body.style.left = "";
       body.style.right = "";
       body.style.overflow = "";
-      window.scrollTo(0, scrollY);
+      // "instant": la página usa scroll suave y, sin esto, el regreso se anima desde arriba (o se pierde).
+      window.scrollTo({ top: scrollY, behavior: "instant" });
     };
   }, []);
 
