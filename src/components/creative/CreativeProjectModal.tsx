@@ -53,7 +53,9 @@ function SectionPanel({
                 <li key={slide.src} className="w-[58%] shrink-0 snap-start sm:w-[220px] lg:w-auto">
                   <button
                     type="button"
-                    className={`${thumbClass} aspect-[4/5]`}
+                    className={thumbClass}
+                    // Láminas 4:5 por defecto; las que declaran su tamaño (p. ej. cuadradas) lo respetan.
+                    style={{ aspectRatio: slide.width && slide.height ? `${slide.width} / ${slide.height}` : "4 / 5" }}
                     aria-label={`Ampliar: ${slide.alt}`}
                     onClick={() => onOpen(`Carrusel · ${carousel.title}`, carousel.slides, i)}
                   >
