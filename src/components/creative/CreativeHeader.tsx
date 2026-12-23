@@ -71,7 +71,7 @@ export default function CreativeHeader() {
             href={creativeConfig.developmentUrl}
             className="rounded-sm font-cr-heading text-[13px] font-semibold tracking-wide text-white underline decoration-cr-accent decoration-2 underline-offset-8 transition-colors hover:text-cr-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cr-accent motion-reduce:transition-none"
           >
-            TWID Development →
+            Inicio TWID →
           </Link>
         </nav>
 
@@ -123,7 +123,7 @@ export default function CreativeHeader() {
             href={creativeConfig.developmentUrl}
             className="border-b border-white/15 py-4 font-cr-heading text-sm font-semibold tracking-wide text-cr-accent"
           >
-            TWID Development →
+            Inicio TWID →
           </Link>
           <button
             type="button"

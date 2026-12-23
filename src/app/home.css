@@ -1,0 +1,132 @@
+/* Estilos propios del rediseño. Todo cuelga de .nuevo para no tocar las páginas publicadas. */
+
+.nuevo {
+  /* La ficha de proyecto (reutilizada de /creative) toma el violeta de la marca en lugar del naranja. */
+  --cr-accent: #a855f7;
+  --cr-accent-ink: #7c3aed;
+  --nv-mist: #f4f4f6;
+  --nv-night: #07071a;
+  background: var(--nv-mist);
+  color: var(--color-ink);
+}
+
+.nv-title {
+  font-weight: 500;
+  letter-spacing: -0.035em;
+  line-height: 1.02;
+}
+
+/* Grano fino sobre los degradados, generado con un SVG para no cargar una imagen. */
+.nv-grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.22;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.nv-hero-bg {
+  background:
+    radial-gradient(90% 70% at 85% 0%, rgba(139, 61, 255, 0.55), transparent 60%),
+    radial-gradient(70% 60% at 60% 55%, rgba(37, 99, 255, 0.32), transparent 70%),
+    linear-gradient(200deg, #171243 0%, #07071a 55%, #020207 100%);
+}
+
+/* Título del hero: entra palabra por palabra. */
+@keyframes nv-word {
+  from {
+    opacity: 0;
+    transform: translateY(0.35em);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.nv-word {
+  display: inline-block;
+  animation: nv-word 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+/* Cursores del equipo flotando. */
+@keyframes nv-float {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  33% {
+    transform: translate(14px, -18px);
+  }
+  66% {
+    transform: translate(-12px, 10px);
+  }
+}
+
+.nv-float {
+  animation: nv-float 9s ease-in-out infinite;
+}
+
+/* Las esferas del hero, más vivas que en el resto del sitio. */
+.nuevo .animate-drift-orb-a {
+  animation-duration: 8s;
+}
+
+.nuevo .animate-drift-orb-b {
+  animation-duration: 10s;
+}
+
+/* Subrayado con flecha, el enlace principal del rediseño. */
+.nv-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  padding-bottom: 0.6rem;
+  border-bottom: 1px solid currentColor;
+  font-weight: 500;
+}
+
+.nv-link > span:last-child {
+  transition: transform 0.3s ease;
+}
+
+.nv-link:hover > span:last-child {
+  transform: translateX(5px);
+}
+
+/* overflow-x: hidden del sitio convierte al body en contenedor de scroll y rompe position: sticky. */
+html:has(.nuevo) body {
+  overflow-x: clip;
+}
+
+/* Con Lenis, el scroll suave del navegador estorba. */
+html.lenis:has(.nuevo) {
+  scroll-behavior: auto;
+}
+
+/* Cinta de nombres que avanza sola; se detiene al pasar el cursor o con su botón. */
+@keyframes nv-marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.nv-marquee {
+  animation: nv-marquee 38s linear infinite;
+}
+
+.nv-marquee:hover,
+.nv-marquee[data-paused="true"] {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nv-word,
+  .nv-float,
+  .nv-marquee {
+    animation: none;
+  }
+}

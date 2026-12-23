@@ -1,7 +1,7 @@
 import type { HeroSlide } from "./site";
 
 /**
- * Contenido de TWID Development (la landing en "/"): automatizaciones y sistemas a la medida.
+ * Contenido de la landing anterior de TWID Development (ver docs/VERSIONES.md): automatizaciones y sistemas a la medida.
  * Los proyectos están descritos en genérico a propósito: son el tipo de sistema que sabemos
  * construir, no clientes ni cifras.
  */

@@ -8,7 +8,7 @@ export const creativeConfig = {
   email: site.email,
   location: site.location,
 
-  /** Landing de TWID Development (la otra submarca). Por ahora es la home actual. */
+  /** Portada de TWID, que junta Creative y Development. */
   developmentUrl: "/",
 
   privacyUrl: "/aviso-de-privacidad",

@@ -18,10 +18,10 @@ export default function Accesibilidad() {
   return (
     <LegalPage
       title="Declaración de Accesibilidad"
-      updated="8 de noviembre de 2026"
+      updated="23 de diciembre de 2026"
       intro={
         <p>
-          En {site.name} (TWID) queremos que este sitio, tanto la página de TWID Development como la
+          En {site.name} (TWID) queremos que este sitio, tanto la portada como la página
           de TWID Creative, pueda usarse por la mayor cantidad de personas posible, sin importar su
           dispositivo, su forma de navegar o sus capacidades.
         </p>
@@ -59,8 +59,8 @@ export default function Accesibilidad() {
                 que los abrió.
               </li>
               <li>
-                El carrusel de la página principal tiene botón de pausa, se detiene al pasar el
-                mouse o enfocarlo, y se mueve con las flechas del teclado.
+                El mosaico de imágenes y la cinta de proyectos de la página principal tienen botón de
+                pausa.
               </li>
               <li>
                 Respetamos la preferencia del sistema de reducir el movimiento: no hay rotación

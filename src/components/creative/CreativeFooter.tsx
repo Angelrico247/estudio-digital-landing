@@ -20,7 +20,7 @@ export default function CreativeFooter() {
             href={creativeConfig.developmentUrl}
             className="w-fit rounded-full bg-white px-9 py-4 font-cr-heading text-[13px] font-semibold uppercase tracking-wide text-cr-ink transition-colors hover:bg-cr-accent-ink hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white motion-reduce:transition-none"
           >
-            Ir a TWID Development →
+            Ir al inicio de TWID →
           </a>
         </div>
 
